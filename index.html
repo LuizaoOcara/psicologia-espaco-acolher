@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaço Acolher Psicologia</title>
+<meta name="description" content="Site de demonstração para psicólogos com abordagem, atendimento online e presencial e agendamento pelo WhatsApp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE gentil, sereno, sem promessas · IDEA o consultório tranquilo com poltrona e planta · PICTURE poltrona, luminária e planta sob luz suave · COLOUR azul-lavanda acinzentado, off-white e pêssego · TYPE Lora + Nunito Sans */
+:root{color-scheme:light;--bg:#f8f8fb;--soft:#eceef6;--card:#ffffff;--ink:#262a3d;--mute:#5d6278;--line:#e1e3ee;--p:#4a5a8a;--onp:#ffffff;--a:#f2a68a;--ona:#3a1f14;--navbg:#f8f8fb;--navink:#262a3d;--hover:#eceef6;--ft:"Lora",Georgia,serif;--fb:"Nunito Sans",system-ui,sans-serif;--fw:600;--ls:0;--r:22px;--rb:99px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+a{color:inherit}
+h1,h2,.brand,.ft{font-family:var(--ft);font-weight:var(--fw);line-height:1.06;text-wrap:balance;margin:0;letter-spacing:var(--ls)}
+h1{font-size:clamp(36px,5.8vw,60px)}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:8px}
+h3{margin:0;font-size:18px;line-height:1.3}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.band.alt{background:var(--soft)}
+.band.dark{background:var(--p);color:var(--onp)}
+.band.dark .lead,.band.dark .side li{color:var(--onp);opacity:.85}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 26px}
+nav{position:sticky;top:0;z-index:20;background:var(--navbg);color:var(--navink);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--a);flex:none}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:var(--r);font-weight:500;opacity:.85}
+.links a:hover{opacity:1;background:var(--hover)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--rb);border:0;background:var(--p);color:var(--onp);font:700 16px var(--fb);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.acc{background:var(--a);color:var(--ona)}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn.full{width:100%}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.sub{font-size:18px;color:var(--mute);max-width:46ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.badges span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.stats b{display:block;font:var(--fw) 26px/1.1 var(--ft);color:var(--p)}
+.stats span{color:var(--mute);font-size:14px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.status b{width:9px;height:9px;border-radius:50%;background:#9a9a9a}
+.status.open b{background:#2f9e5b}
+.scene{width:100%;height:auto;display:block}
+.anim{animation:float 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.anim2{animation:float 4s ease-in-out 1.3s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.anim,.anim2{animation:none}html{scroll-behavior:auto}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.chip{flex:none;min-height:44px;padding:6px 16px;border-radius:var(--rb);border:2px solid var(--line);background:var(--card);font:600 15px var(--fb);cursor:pointer;color:var(--ink);text-align:center}
+.chip small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{border-color:var(--p);background:var(--p);color:var(--onp)}
+.chip[aria-pressed=true] small,.chip[aria-selected=true] small{color:inherit;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:6px}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.card .pr{font:var(--fw) 22px var(--ft);color:var(--p);white-space:nowrap}
+.card .pr.txt{font:700 15px var(--fb)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--p)}
+.plan{position:relative}
+.plan.hot{border:2px solid var(--a)}
+.plan .big{font:var(--fw) 38px var(--ft);color:var(--ink)}
+.plan .big small{font:500 15px var(--fb);color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px;color:var(--mute);flex:1}
+.plan li::before{content:"✓ ";color:var(--a);font-weight:800}
+.hotlbl{position:absolute;top:-13px;left:18px;background:var(--a);color:var(--ona);font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.side ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.side li{display:flex;gap:12px;color:var(--mute)}
+.side li b{flex:none;width:32px;height:32px;border-radius:var(--rb);background:var(--a);color:var(--ona);display:grid;place-items:center;font-size:15px}
+.form{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:14px;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.form h3.ft{font-size:26px}
+label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{font:16px var(--fb);min-height:48px;padding:10px 14px;border-radius:calc(var(--r) * .6);border:1.5px solid var(--line);background:#fff;color:#1c1c1c;width:100%}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tog{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
+.tog input,.checks input{width:22px;height:22px;min-height:0;accent-color:var(--p);flex:none}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.checks label{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px;padding:4px 12px;border:1.5px solid var(--line);border-radius:calc(var(--r) * .6);cursor:pointer}
+.checks label:has(input:checked){border-color:var(--p);background:var(--soft)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px dashed var(--line);padding-top:12px}
+.sum strong{font:var(--fw) 26px var(--ft)}
+.err{color:#c0261b;font-size:14px;font-weight:700;min-height:1em;margin:0}
+.ok{display:grid;gap:12px}
+.ok p{margin:0;color:var(--mute);white-space:pre-line}
+.menu{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font:800 20px var(--fb);cursor:pointer;color:var(--ink)}
+.qty button.add{background:var(--p);border-color:var(--p);color:var(--onp)}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.build{border:2px dashed var(--a);background:var(--soft)}
+.ticket{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:12px}
+.lines{list-style:none;padding:0;margin:0;border-top:2px dashed var(--line)}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.lines li small{display:block;color:var(--mute)}
+.lines li>span:last-child{white-space:nowrap;font-weight:700}
+.lines button{border:0;background:none;color:var(--mute);cursor:pointer;font:600 13px var(--fb);padding:4px 0;min-height:32px;text-decoration:underline}
+.seg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6px}
+.totals{display:grid;gap:4px;font-size:15px}
+.totals div{display:flex;justify-content:space-between}
+.totals .g{font-size:18px;font-weight:800;border-top:2px dashed var(--line);padding-top:8px;margin-top:4px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:99px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bar.show{display:flex}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.dlg{background:var(--card);color:var(--ink);width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:var(--r);padding:22px;display:grid;gap:14px}
+.dlg .gh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dlg .gh small{color:var(--mute)}
+.dlg .chip{flex:0 1 auto}
+.dlgfoot{position:sticky;bottom:-22px;background:var(--card);padding:12px 0 4px;display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+.banner{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--a);color:var(--ona);border-radius:var(--r);padding:18px 22px}
+.banner strong{font:var(--fw) 22px var(--ft)}
+.banner p{margin:2px 0 0;opacity:.9}
+.team .card{flex-direction:row;align-items:center;gap:14px}
+.team svg{flex:none;width:60px;height:60px}
+.team small{display:block;color:var(--mute);font-size:13px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--a)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.hours{list-style:none;padding:0;margin:8px 0 0}
+.hours li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.hours li.today{font-weight:800;color:var(--p)}
+.hours span:last-child{white-space:nowrap}
+footer{background:var(--ink);color:var(--bg);padding:26px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.85}
+.float{position:fixed;right:16px;bottom:16px;z-index:25;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.float svg{width:30px;height:30px}
+body.hascart .float{bottom:84px}
+@media(max-width:960px){.grid{--cols:2!important}}
+@media(max-width:900px){.hero .wrap,.two,.menu{grid-template-columns:minmax(0,1fr)}.ticket{position:static}}
+@media(max-width:600px){.grid,.items,.row,.checks{grid-template-columns:minmax(0,1fr)}.grid{--cols:1!important}.links{order:3;width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}nav .btn{margin-left:auto;min-height:44px;padding:0 16px}}
+@media(min-width:901px){.bar{display:none!important}body.hascart .float{bottom:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand ft" href="#topo"><i></i>Espaço Acolher</a>
+  <div class="links" id="links"></div>
+  <a class="btn" id="navcta" href="#"></a>
+</div></nav>
+
+<header class="band hero" id="topo"><div class="wrap">
+  <div>
+    <div class="status" id="status" hidden><b></b><span id="statusTxt"></span></div>
+    <h1>Um espaço para falar e ser ouvido, no seu tempo.</h1>
+    <p class="sub">Psicoterapia para adultos e adolescentes, presencial ou online. Atendimento ético, sigiloso e sem julgamentos.</p>
+    <div class="cta" id="herocta"></div>
+    <div id="heroextra"></div>
+  </div>
+  <svg class="scene" viewBox="0 0 480 400" role="img" aria-label="Poltrona confortável ao lado de uma luminária e uma planta">
+<rect width="480" height="400" rx="28" fill="#4a5a8a"/><circle cx="160" cy="120" r="140" fill="#5a6b9c"/>
+<path d="M0 310H480V372a28 28 0 0 1-28 28H28a28 28 0 0 1-28-28Z" fill="#3a476f"/><ellipse cx="220" cy="318" rx="140" ry="10" fill="#262a3d" opacity=".5"/>
+<g><rect x="130" y="170" width="180" height="110" rx="40" fill="#f2a68a"/><rect x="110" y="220" width="50" height="80" rx="22" fill="#e59276"/><rect x="280" y="220" width="50" height="80" rx="22" fill="#e59276"/><rect x="150" y="240" width="140" height="50" rx="18" fill="#f6b8a0"/><rect x="140" y="296" width="10" height="20" fill="#262a3d"/><rect x="290" y="296" width="10" height="20" fill="#262a3d"/><rect x="170" y="190" width="60" height="40" rx="14" fill="#f8f8fb" opacity=".8"/></g>
+<g transform="translate(380 0)"><rect x="-3" y="90" width="6" height="220" fill="#d9dcea"/><path d="M-40 90h80l-20-50h-40Z" fill="#f8f8fb"/><ellipse cx="0" cy="310" rx="30" ry="6" fill="#d9dcea"/><path d="M-60 100l-40 200h200l-40-200Z" fill="#fff6dc" opacity=".12"/></g>
+<g transform="translate(60 300)" class="anim"><rect x="-22" y="-30" width="44" height="34" rx="6" fill="#f8f8fb"/><path d="M0-30c-10-30-30-40-40-40 6 20 20 34 40 40Z M0-30c6-34 24-50 40-54-2 24-16 44-40 54Z M0-30c0-30 6-50 10-60 8 20 6 44-10 60Z" fill="#7fb38a"/></g>
+</svg>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap"><span>© Espaço Acolher Psicologia</span><span>Site de demonstração: nome, preços, endereço e contatos são exemplos.</span></div></footer>
+
+<div class="bar" id="bar"><span id="barTxt"></span><a class="btn acc" href="#pedido">Ver pedido</a></div>
+<div class="ov" id="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" id="dlg"></div></div>
+<a class="float" id="float" href="#" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+{
+const C = {"name": "Espaço Acolher Psicologia", "whats": "5543900000017", "phone": "(43) 90000-0017", "address": "Rua das Flores, 210, sala 8, Jardim Harmonia", "insta": "@espacoacolher", "hours": [null, [8, 20], [8, 20], [8, 20], [8, 20], [8, 18], [8, 12]], "showStatus": false, "hello": "Olá! Vim pelo site do Espaço Acolher.", "navCta": {"label": "Agendar", "href": "#agendar"}, "hero": {"cta": [{"label": "Agendar primeira sessão", "href": "#agendar"}, {"label": "Como funciona", "href": "#como", "ghost": true}], "badges": ["Online e presencial", "Adultos e adolescentes", "Sigilo garantido"]}, "sections": [{"type": "services", "id": "como", "nav": "Atendimento", "cols": 2, "title": "Como posso ajudar", "lead": "A terapia ajuda a entender o que você sente e a encontrar novos caminhos para lidar com isso.", "bookable": true, "items": [{"n": "Psicoterapia individual (adultos)", "d": "Ansiedade, estresse, autoestima, luto e relacionamentos"}, {"n": "Psicoterapia para adolescentes", "d": "Escola, família, identidade e emoções, com participação dos responsáveis quando necessário"}, {"n": "Terapia de casal", "d": "Comunicação, conflitos e decisões importantes a dois"}, {"n": "Orientação profissional", "d": "Escolha de carreira e transição de área"}]}, {"type": "form", "id": "agendar", "nav": "Agendar", "alt": true, "title": "Agende a primeira sessão", "lead": "Escolha a modalidade e o melhor período. Retorno pelo WhatsApp para combinar o horário.", "bullets": ["Sessões de 50 minutos", "Online por videochamada segura", "Você não precisa explicar tudo agora"], "formTitle": "Primeiro contato", "intro": "Gostaria de agendar uma primeira sessão.", "btn": "Enviar pelo WhatsApp", "fields": [{"k": "nome", "label": "Seu nome (pode ser só o primeiro)", "ac": "given-name", "req": true, "name": true}, {"k": "tipo", "label": "Atendimento", "type": "select", "src": "services"}, {"k": "modo", "label": "Modalidade", "type": "seg", "opts": ["Online", "Presencial"]}, {"k": "per", "label": "Melhor período", "type": "period", "opts": ["Manhã", "Tarde", "Noite"]}]}, {"type": "team", "id": "sobre", "nav": "Sobre", "title": "Sobre a psicóloga", "items": [{"n": "Juliana Castro", "r": "Psicóloga clínica, abordagem cognitivo-comportamental", "x": "CRP 08/00000"}]}, {"type": "faq", "id": "duvidas", "title": "Dúvidas frequentes", "alt": true, "items": [["Quanto custa a sessão?", "O valor é informado no primeiro contato pelo WhatsApp. Há opções de pacote mensal."], ["A terapia online funciona?", "Sim. A videochamada segue as mesmas regras de sigilo e ética do atendimento presencial."], ["Quanto tempo dura o tratamento?", "Varia para cada pessoa. Avaliamos juntos o andamento ao longo das sessões."], ["Em caso de crise, o que faço?", "Em situação de emergência, procure o CVV pelo telefone 188 ou o pronto-socorro mais próximo."]]}, {"type": "info", "id": "contato", "nav": "Contato", "title": "Onde estou", "extraTitle": "Pagamento", "extra": "Pix ou cartão. Emissão de recibo para reembolso do plano de saúde."}]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const wa = m => `https://wa.me/${C.whats}?text=${encodeURIComponent(m)}`;
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const DAYS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const hs = n => n >= 24 ? 'meia-noite' : Math.floor(n) + 'h' + (n % 1 ? '30' : '');
+const now = new Date(), today = now.getDay(), hr = now.getHours() + now.getMinutes()/60;
+const H = C.hours || [];
+let V = 0;
+const pval = (p, v = V) => Array.isArray(p) ? p[v] : (typeof p === 'number' ? p : null);
+const ptxt = p => { const v = pval(p); return v != null ? brl(v) : (p || ''); };
+const isNum = p => pval(p) != null;
+
+/* nav + hero */
+$('links').innerHTML = C.sections.filter(s => s.nav).map(s => `<a href="#${s.id}">${esc(s.nav)}</a>`).join('');
+$('navcta').textContent = C.navCta.label; $('navcta').href = C.navCta.href;
+$('float').href = wa(C.hello || 'Olá! Vim pelo site.');
+$('herocta').innerHTML = (C.hero.cta || []).map(b => `<a class="btn ${b.ghost ? 'ghost' : (b.acc ? 'acc' : '')}" href="${b.href}">${esc(b.label)}</a>`).join('');
+$('heroextra').innerHTML = (C.hero.stats ? `<div class="stats">${C.hero.stats.map(s => `<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>` : '') + (C.hero.badges ? `<div class="badges">${C.hero.badges.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : '');
+if (H.length && C.showStatus !== false) {
+  const h = H[today]; let open = false, txt;
+  if (h) open = (h[1] > h[0] ? hr >= h[0] && hr < h[1] : hr >= h[0] || hr < h[1] - 24);
+  if (C.always) { open = true; txt = C.always; }
+  else txt = open ? `Aberto agora · até ${hs(h[1])}` : 'Fechado agora · confira os horários';
+  $('status').hidden = false; $('status').classList.toggle('open', open); $('statusTxt').textContent = txt;
+}
+
+/* sections */
+const R = {};
+const head = s => `${s.title ? `<h2>${esc(s.title)}</h2>` : ''}${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}`;
+const variantChips = () => C.variants ? `<div class="chips" role="group" aria-label="${esc(C.variants.label)}">${C.variants.options.map((o,i) => `<button type="button" class="chip" data-v="${i}" aria-pressed="${i===V}">${esc(o.n)}${o.d ? `<small>${esc(o.d)}</small>` : ''}</button>`).join('')}</div>` : '';
+
+R.services = s => `${head(s)}${s.variants ? `<div data-vchips>${variantChips()}</div>` : ''}<div class="grid" style="--cols:${s.cols||3}" data-svc="${s.id}"></div>`;
+const fillServices = () => C.sections.filter(s => s.type === 'services').forEach(s => {
+  const el = document.querySelector(`[data-svc="${s.id}"]`);
+  el.innerHTML = s.items.map(it => `<div class="card">${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}<h3>${esc(it.n)}</h3><p>${esc(it.d)}</p>${it.p != null ? `<span class="pr ${isNum(it.p) ? '' : 'txt'}">${esc(ptxt(it.p))}</span>` : ''}</div>`).join('');
+  document.querySelectorAll('[data-vchips]').forEach(x => x.innerHTML = variantChips());
+});
+
+R.plans = s => `${head(s)}<div class="grid" style="--cols:${s.items.length > 3 ? 4 : 3}">${s.items.map(p => `<div class="card plan${p.hot ? ' hot' : ''}">${p.hot ? `<span class="hotlbl">${esc(p.hot)}</span>` : ''}<h3>${esc(p.n)}</h3><div class="big">${brl(p.p)}<small> ${esc(p.per || '/mês')}</small></div><span style="color:var(--mute);font-size:14px">${esc(p.d || '')}</span><ul>${p.f.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${p.hot ? 'acc' : 'ghost'}" href="${wa(`Olá! Quero saber mais sobre ${s.what || 'o plano'} ${p.n} (${brl(p.p)} ${p.per || '/mês'}).`)}">${esc(s.btn || 'Quero esse')}</a></div>`).join('')}</div>`;
+
+R.banner = s => `<div class="banner"><div><strong>${esc(s.text)}</strong>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}</div><a class="btn" style="background:var(--ink);color:#fff" href="${wa(s.msg || s.text)}">${esc(s.btn)}</a></div>`;
+
+R.team = s => `${head(s)}<div class="grid team" style="--cols:${Math.min(s.items.length,3)}">${s.items.map((t,i) => { const ini = t.n.replace(/^(Dra?\.|Prof\.?)\s/,'').split(' ').map(w => w[0]).slice(0,2).join(''); return `<div class="card"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="${i%2 ? 'var(--a)' : 'var(--p)'}"/><text x="30" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" fill="${i%2 ? 'var(--ona)' : 'var(--onp)'}">${esc(ini)}</text></svg><div><h3>${esc(t.n)}</h3><p style="margin:2px 0 0">${esc(t.r)}</p>${t.x ? `<small>${esc(t.x)}</small>` : ''}</div></div>`; }).join('')}</div>`;
+
+R.faq = s => `${head(s)}<div>${s.items.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>`;
+
+R.info = s => `${head(s)}<div class="grid" style="--cols:3"><div class="card"><h3>Horários</h3><ul class="hours">${[1,2,3,4,5,6,0].map(i => `<li class="${i===today?'today':''}"><span>${DAYS[i]}</span><span>${H[i] ? (H[i][0] === 0 && H[i][1] === 24 ? '24 horas' : hs(H[i][0]) + ' às ' + hs(H[i][1])) : 'Fechado'}</span></li>`).join('')}</ul></div><div class="card"><h3>Onde estamos</h3><p>${esc(C.address)}<br>WhatsApp: ${esc(C.phone)}${C.insta ? `<br>Instagram: ${esc(C.insta)}` : ''}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.address)}">Abrir no Google Maps</a></div><div class="card"><h3>${esc(s.extraTitle || 'Pagamento')}</h3><p>${esc(s.extra || 'Pix, débito e cartão de crédito.')}</p></div></div>`;
+
+/* form (agenda / orçamento) */
+const svcSrc = () => (C.sections.find(s => s.type === 'services' && s.bookable) || C.sections.find(s => s.type === 'services'))?.items || [];
+const teamSrc = () => C.sections.find(s => s.type === 'team')?.items || [];
+const optsOf = f => f.src === 'services' ? svcSrc().map(x => x.n) : f.src === 'team' ? ['Sem preferência', ...teamSrc().map(x => x.n)] : f.src === 'variants' ? C.variants.options.map(o => o.n + (o.d ? ` (${o.d})` : '')) : (f.opts || []);
+const fieldHTML = (s, f) => {
+  const id = `${s.id}_${f.k}`, show = f.show ? ` data-show="${f.show[0]}" data-eq="${esc(f.show[1])}"` : '';
+  if (f.type === 'toggle') return `<label class="tog" ${show} data-f="${f.k}"><input type="checkbox" id="${id}">${esc(f.label)}${f.price ? ` (+ ${brl(f.price)})` : ''}</label>`;
+  if (f.type === 'checks') return `<div ${show} data-f="${f.k}"><span class="f" style="font-weight:700;font-size:14px;display:block;margin-bottom:8px">${esc(f.label)}</span><div class="checks" id="${id}">${optsOf(f).map(o => `<label><input type="checkbox" value="${esc(o)}">${esc(o)}</label>`).join('')}</div></div>`;
+  if (f.type === 'seg') return `<div ${show} data-f="${f.k}"><span style="font-weight:700;font-size:14px;display:block;margin-bottom:8px">${esc(f.label)}</span><div class="seg" style="--n:${f.opts.length}" id="${id}">${f.opts.map((o,i) => `<button type="button" class="chip" aria-pressed="${i===0}">${esc(o)}</button>`).join('')}</div></div>`;
+  let inner;
+  if (f.type === 'select') inner = `<select id="${id}">${optsOf(f).map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  else if (f.type === 'period') inner = `<select id="${id}">${(f.opts || ['Manhã','Tarde']).map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  else if (f.type === 'textarea') inner = `<textarea id="${id}" placeholder="${esc(f.ph || '')}"></textarea>`;
+  else if (f.type === 'date') inner = `<input id="${id}" type="date">`;
+  else inner = `<input id="${id}" ${f.type === 'number' ? 'inputmode="numeric"' : ''} ${f.ac ? `autocomplete="${f.ac}"` : ''} placeholder="${esc(f.ph || '')}">`;
+  return `<label class="f" ${show} data-f="${f.k}">${esc(f.label)}${inner}</label>`;
+};
+R.form = s => {
+  const rows = []; let buf = [];
+  s.fields.forEach(f => { if (f.half) { buf.push(fieldHTML(s,f)); if (buf.length === 2) { rows.push(`<div class="row">${buf.join('')}</div>`); buf = []; } } else { if (buf.length) { rows.push(`<div class="row">${buf.join('')}</div>`); buf = []; } rows.push(fieldHTML(s,f)); } });
+  if (buf.length) rows.push(`<div class="row">${buf.join('')}</div>`);
+  const side = `<div class="side">${head(s)}${s.bullets ? `<ul>${s.bullets.map((b,i) => `<li><b>${i+1}</b><span>${esc(b)}</span></li>`).join('')}</ul>` : ''}</div>`;
+  return `<div class="two">${side}<div><form class="form" id="${s.id}_form" novalidate>${s.formTitle ? `<h3 class="ft">${esc(s.formTitle)}</h3>` : ''}${s.variants ? `<div data-vchips>${variantChips()}</div>` : ''}${rows.join('')}${s.total ? `<div class="sum"><span>${esc(s.totalLabel || 'Total estimado')}</span><strong id="${s.id}_tot">R$ 0</strong></div>` : ''}<p class="err" id="${s.id}_err"></p><button class="btn full" type="submit">${esc(s.btn || 'Enviar pelo WhatsApp')}</button></form><div class="form ok" id="${s.id}_ok" hidden><h3 class="ft">${esc(s.okTitle || 'Tudo pronto!')}</h3><p id="${s.id}_res"></p><div class="cta"><a class="btn" id="${s.id}_wa" href="#">Enviar no WhatsApp</a><button class="btn ghost" type="button" id="${s.id}_back">Alterar</button></div></div></div></div>`;
+};
+const getVal = (s, f) => {
+  const el = $(`${s.id}_${f.k}`);
+  if (f.type === 'toggle') return el.checked;
+  if (f.type === 'checks') return [...el.querySelectorAll('input:checked')].map(x => x.value);
+  if (f.type === 'seg') return el.querySelector('[aria-pressed=true]').textContent;
+  return el.value.trim();
+};
+const visible = (s, f) => !f.show || String(getVal(s, s.fields.find(x => x.k === f.show[0]))) === String(f.show[1]);
+const formTotal = s => {
+  let t = 0, any = false;
+  s.fields.forEach(f => {
+    if (!visible(s,f)) return;
+    const v = getVal(s,f);
+    if (f.src === 'services' && f.type === 'select') { const it = svcSrc().find(x => x.n === v); if (it && isNum(it.p)) { t += pval(it.p); any = true; } }
+    if (f.src === 'services' && f.type === 'checks') v.forEach(n => { const it = svcSrc().find(x => x.n === n); if (it && isNum(it.p)) { t += pval(it.p); any = true; } });
+    if (f.type === 'toggle' && v && f.price) { t += f.price; any = true; }
+  });
+  return any ? t : null;
+};
+const initForm = s => {
+  const form = $(`${s.id}_form`);
+  const sync = () => {
+    form.querySelectorAll('[data-show]').forEach(el => { const f = s.fields.find(x => x.k === el.dataset.show); el.hidden = String(getVal(s,f)) !== el.dataset.eq; });
+    if (s.total) { const t = formTotal(s); $(`${s.id}_tot`).textContent = t == null ? 'sob consulta' : brl(t); }
+  };
+  s.fields.filter(f => f.type === 'date').forEach(f => {
+    const el = $(`${s.id}_${f.k}`); el.min = iso(now);
+    const d = new Date(now); d.setDate(d.getDate() + 1); let n = 0;
+    while (H.length && !H[d.getDay()] && n++ < 7) d.setDate(d.getDate() + 1);
+    el.value = iso(d);
+  });
+  form.addEventListener('input', sync); form.addEventListener('change', sync);
+  form.addEventListener('click', e => { const b = e.target.closest('.seg .chip'); if (b) { [...b.parentNode.children].forEach(x => x.setAttribute('aria-pressed', x === b)); sync(); } const v = e.target.closest('[data-v]'); if (v) { V = +v.dataset.v; refreshVariant(); } });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = $(`${s.id}_err`); err.textContent = '';
+    for (const f of s.fields) {
+      if (!visible(s,f)) continue;
+      const v = getVal(s,f);
+      if (f.req && (Array.isArray(v) ? !v.length : !v)) { err.textContent = f.reqMsg || `Preencha: ${f.label}.`; const el = $(`${s.id}_${f.k}`); el.focus && el.focus(); return; }
+      if (f.type === 'date' && v && H.length) { const d = new Date(v + 'T12:00'); if (!H[d.getDay()]) { err.textContent = `Não abrimos ${DAYS[d.getDay()].toLowerCase()}. Escolha outro dia.`; return; } }
+    }
+    const nameF = s.fields.find(f => f.name), nm = nameF ? getVal(s, nameF) : '';
+    const L = [(nm ? `Olá! Sou ${nm}. ` : 'Olá! ') + (s.intro || 'Quero fazer um pedido pelo site.')];
+    if (C.variants && s.variants) L.push(`${C.variants.label}: ${C.variants.options[V].n}`);
+    s.fields.forEach(f => {
+      if (f.name || !visible(s,f)) return;
+      let v = getVal(s,f);
+      if (f.type === 'toggle') { if (v) L.push(f.label + (f.price ? ` (+ ${brl(f.price)})` : '')); return; }
+      if (Array.isArray(v)) v = v.join(', ');
+      if (f.type === 'date' && v) v = new Date(v + 'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+      if (v && v !== 'Sem preferência') L.push(`${f.label}: ${v}`);
+    });
+    const t = s.total ? formTotal(s) : null; if (t != null) L.push(`${s.totalLabel || 'Total estimado'}: ${brl(t)}`);
+    const msg = L.join('\n');
+    $(`${s.id}_res`).textContent = msg; $(`${s.id}_wa`).href = wa(msg);
+    form.hidden = true; $(`${s.id}_ok`).hidden = false; $(`${s.id}_wa`).focus();
+  });
+  $(`${s.id}_back`).addEventListener('click', () => { form.hidden = false; $(`${s.id}_ok`).hidden = true; });
+  sync(); s._sync = sync;
+};
+
+/* cart (cardápio) */
+const cart = new Map(); let cat = 0, modo = 0;
+R.cart = s => `${head(s)}<div class="tabs" role="tablist" id="cats"></div><div class="menu"><div class="items" id="items"></div><aside class="ticket" id="pedido"><h3 class="ft" style="font-size:26px">${esc(s.ticket || 'Seu pedido')}</h3><ul class="lines" id="lines"></ul>
+<div class="seg" style="--n:${s.modes.length}" id="modos">${s.modes.map((m,i) => `<button type="button" class="chip" aria-pressed="${i===0}">${esc(m)}</button>`).join('')}</div>
+<label class="f">Seu nome<input id="c_nome" autocomplete="given-name" placeholder="Ex.: Ana"></label>
+<label class="f" id="c_endL">Endereço de entrega<input id="c_end" autocomplete="street-address" placeholder="Rua, número e bairro"></label>
+<label class="f" id="c_mesaL" hidden>Número da mesa<input id="c_mesa" inputmode="numeric" placeholder="Ex.: 7"></label>
+<label class="f" id="c_dataL" hidden>Data e horário para retirar<input id="c_data" placeholder="Ex.: sábado às 15h"></label>
+<label class="f">Pagamento<select id="c_pag"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
+<label class="f" id="c_trocoL" hidden>Troco para quanto?<input id="c_troco" inputmode="decimal" placeholder="Ex.: 100"></label>
+<label class="f">Observações<textarea id="c_obs" placeholder="${esc(s.obsPh || 'Ex.: sem cebola')}"></textarea></label>
+<div class="totals"><div><span>Subtotal</span><span id="c_sub"></span></div><div id="c_taxaL"><span>Taxa de entrega</span><span>${brl(s.fee || 0)}</span></div><div class="g"><span>Total</span><span id="c_tot"></span></div></div>
+<p class="err" id="c_err"></p><button class="btn full" id="c_go" type="button">Enviar pedido no WhatsApp</button><a class="btn acc full" id="c_wa" href="#" hidden>Abrir WhatsApp com o pedido</a></aside></div>`;
+const cartTotals = s => { let sub = 0, q = 0; cart.forEach(l => { sub += l.p * l.q; q += l.q; }); const fee = s.modes[modo] === 'Entrega' && q ? (s.fee || 0) : 0; return {sub, fee, tot: sub + fee, q}; };
+const renderCart = s => {
+  $('cats').innerHTML = s.cats.map((c,i) => `<button class="chip" role="tab" aria-selected="${i===cat}" data-c="${i}">${esc(c)}</button>`).join('');
+  const b = (s.builders || []).filter(x => x.c === cat).map(x => `<div class="card build"><span class="tag">Monte do seu jeito</span><h3>${esc(x.title)}</h3><p>${esc(x.d)}</p><div class="foot"><span class="pr">${x.from ? 'a partir de ' + brl(x.from) : ''}</span><button class="btn" type="button" data-b="${esc(x.id)}">Montar</button></div></div>`).join('');
+  $('items').innerHTML = b + s.items.map((it,i) => it.c !== cat ? '' : `<div class="card">${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}<h3>${esc(it.n)}</h3><p>${esc(it.d || '')}</p><div class="foot"><span class="pr">${brl(it.p)}</span><div class="qty">${cart.get('i'+i) ? `<button type="button" data-i="${i}" data-d="-1" aria-label="Remover ${esc(it.n)}">−</button><span>${cart.get('i'+i).q}</span>` : ''}<button class="add" type="button" data-i="${i}" data-d="1" aria-label="Adicionar ${esc(it.n)}">+</button></div></div></div>`).join('');
+  const t = cartTotals(s);
+  $('lines').innerHTML = cart.size ? [...cart].map(([k,l]) => `<li><span>${l.q}× ${esc(l.n)}${l.x ? `<small>${esc(l.x)}</small>` : ''}<button type="button" data-rm="${esc(k)}">remover</button></span><span>${brl(l.p * l.q)}</span></li>`).join('') : `<li style="color:var(--mute)">Seu pedido está vazio.</li>`;
+  $('c_sub').textContent = brl(t.sub); $('c_tot').textContent = brl(t.tot);
+  const m = s.modes[modo];
+  $('c_taxaL').hidden = m !== 'Entrega'; $('c_endL').hidden = m !== 'Entrega'; $('c_mesaL').hidden = m !== 'Na mesa'; $('c_dataL').hidden = m !== 'Encomenda';
+  $('bar').classList.toggle('show', t.q > 0); document.body.classList.toggle('hascart', t.q > 0);
+  $('barTxt').textContent = `${t.q} ${t.q === 1 ? 'item' : 'itens'} · ${brl(t.tot)}`;
+  $('c_wa').hidden = true;
+};
+let bs = null;
+const openBuilder = (s, x) => {
+  bs = {x, sel: x.groups.map(g => g.type === 'one' ? (g.def ?? 0) : new Set())};
+  const draw = () => {
+    let tot = 0;
+    x.groups.forEach((g,gi) => { const ch = g.type === 'one' ? [g.opts[bs.sel[gi]]] : [...bs.sel[gi]].map(i => g.opts[i]); const ps = ch.map(o => o.p || 0); tot += g.mode === 'max' ? Math.max(0, ...ps) : ps.reduce((a,b) => a + b, 0); });
+    bs.tot = tot;
+    $('dlg').innerHTML = `<div><h3 class="ft" id="dlgT" style="font-size:26px">${esc(x.title)}</h3><p style="margin:4px 0 0;color:var(--mute)">${esc(x.d)}</p></div>${x.groups.map((g,gi) => `<div><div class="gh"><strong>${esc(g.label)}</strong><small>${g.type === 'one' ? 'Escolha 1' : `Até ${g.max}${g.min ? `, mínimo ${g.min}` : ''}`}${g.note ? ' · ' + esc(g.note) : ''}</small></div><div class="chips" style="margin:8px 0 0">${g.opts.map((o,oi) => { const on = g.type === 'one' ? bs.sel[gi] === oi : bs.sel[gi].has(oi); return `<button type="button" class="chip" aria-pressed="${on}" data-g="${gi}" data-o="${oi}">${esc(o.n)}${o.p ? `<small>${g.mode === 'max' ? '' : '+ '}${brl(o.p)}</small>` : ''}</button>`; }).join('')}</div></div>`).join('')}<p class="err" id="b_err"></p><div class="dlgfoot"><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn" type="button" data-addb>Adicionar · ${brl(tot)}</button></div>`;
+  };
+  draw(); $('ov').hidden = false; document.body.style.overflow = 'hidden';
+  $('dlg').onclick = e => {
+    const c = e.target.closest('[data-g]');
+    if (c) { const gi = +c.dataset.g, oi = +c.dataset.o, g = x.groups[gi]; if (g.type === 'one') bs.sel[gi] = oi; else { const st = bs.sel[gi]; if (st.has(oi)) st.delete(oi); else if (st.size < g.max) st.add(oi); else { draw(); $('b_err').textContent = `Você pode escolher até ${g.max} em "${g.label}".`; return; } } draw(); return; }
+    if (e.target.closest('[data-close]')) return closeB();
+    if (e.target.closest('[data-addb]')) {
+      for (let gi = 0; gi < x.groups.length; gi++) { const g = x.groups[gi]; if (g.type === 'many' && (g.min || 0) > bs.sel[gi].size) { $('b_err').textContent = `Escolha pelo menos ${g.min} em "${g.label}".`; return; } }
+      const desc = x.groups.map((g,gi) => { const ch = g.type === 'one' ? [g.opts[bs.sel[gi]].n] : [...bs.sel[gi]].map(i => g.opts[i].n); return ch.length ? `${g.short || g.label}: ${ch.join(g.join || ', ')}` : ''; }).filter(Boolean).join(' · ');
+      cart.set('b' + Date.now(), {n: x.title, x: desc, p: bs.tot, q: 1}); closeB(); renderCart(s);
+    }
+  };
+  setTimeout(() => $('dlg').querySelector('[data-g]')?.focus(), 0);
+};
+const closeB = () => { $('ov').hidden = true; document.body.style.overflow = ''; };
+$('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeB(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ov').hidden) closeB(); });
+const initCart = s => {
+  $('cats').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { cat = +b.dataset.c; renderCart(s); } });
+  $('cats').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; cat = (cat + (e.key === 'ArrowRight' ? 1 : -1) + s.cats.length) % s.cats.length; renderCart(s); $('cats').children[cat].focus(); });
+  $('items').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (b) { const k = 'i' + b.dataset.i, it = s.items[+b.dataset.i], l = cart.get(k) || {n: it.n, p: it.p, q: 0}; l.q += +b.dataset.d; l.q > 0 ? cart.set(k, l) : cart.delete(k); renderCart(s); return; }
+    const bb = e.target.closest('[data-b]'); if (bb) openBuilder(s, s.builders.find(x => x.id === bb.dataset.b));
+  });
+  $('lines').addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) { cart.delete(r.dataset.rm); renderCart(s); } });
+  $('modos').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; modo = [...$('modos').children].indexOf(b); [...$('modos').children].forEach(x => x.setAttribute('aria-pressed', x === b)); renderCart(s); });
+  $('c_pag').addEventListener('change', () => { $('c_trocoL').hidden = $('c_pag').value !== 'Dinheiro'; });
+  $('c_go').addEventListener('click', () => {
+    const t = cartTotals(s), err = $('c_err'), m = s.modes[modo], v = id => $(id).value.trim();
+    if (!t.q) return err.textContent = 'Adicione pelo menos um item.';
+    if (!v('c_nome')) { $('c_nome').focus(); return err.textContent = 'Digite seu nome.'; }
+    if (m === 'Entrega' && !v('c_end')) { $('c_end').focus(); return err.textContent = 'Informe o endereço de entrega.'; }
+    if (m === 'Entrega' && s.min && t.sub < s.min) return err.textContent = `Pedido mínimo para entrega: ${brl(s.min)}.`;
+    if (m === 'Na mesa' && !v('c_mesa')) { $('c_mesa').focus(); return err.textContent = 'Informe o número da mesa.'; }
+    if (m === 'Encomenda' && !v('c_data')) { $('c_data').focus(); return err.textContent = 'Informe a data e o horário para retirar.'; }
+    err.textContent = '';
+    const L = [`*Pedido – ${C.name}*`, `Cliente: ${v('c_nome')}`, ''];
+    cart.forEach(l => { L.push(`${l.q}x ${l.n} – ${brl(l.p * l.q)}`); if (l.x) L.push(`   ${l.x}`); });
+    L.push('', `Subtotal: ${brl(t.sub)}`); if (t.fee) L.push(`Entrega: ${brl(t.fee)}`); L.push(`*Total: ${brl(t.tot)}*`, '');
+    L.push(m === 'Entrega' ? `Entregar em: ${v('c_end')}` : m === 'Na mesa' ? `Mesa: ${v('c_mesa')}` : m === 'Encomenda' ? `Encomenda para: ${v('c_data')}` : 'Vou retirar no balcão');
+    L.push(`Pagamento: ${$('c_pag').value}` + ($('c_pag').value === 'Dinheiro' && v('c_troco') ? ` (troco para R$ ${v('c_troco')})` : ''));
+    if (v('c_obs')) L.push(`Obs.: ${v('c_obs')}`);
+    const a = $('c_wa'); a.href = wa(L.join('\n')); a.hidden = false; a.focus();
+  });
+  renderCart(s);
+};
+
+/* listings (imóveis) */
+const LF = {fin:'Todos', tipo:'Todos', q:0, max:0};
+const thumb = (t, i) => {
+  const sky = ['#cfe6f7','#f7e3cf','#dcefd9','#e6dcf5'][i % 4];
+  const body = t === 'Apartamento' ? `<rect x="110" y="30" width="100" height="130" fill="var(--p)"/>${[0,1,2,3,4].map(r => [0,1,2].map(c => `<rect x="${122 + c*28}" y="${42 + r*22}" width="16" height="12" fill="#fff" opacity=".85"/>`).join('')).join('')}`
+    : t === 'Terreno' ? `<rect x="0" y="120" width="320" height="60" fill="#8cc084"/><rect x="200" y="70" width="6" height="60" fill="#6b4f3a"/><rect x="170" y="60" width="66" height="34" rx="4" fill="#fff"/><text x="203" y="82" text-anchor="middle" font-size="12" font-family="sans-serif" font-weight="700" fill="var(--p)">VENDE</text>`
+    : t === 'Sala comercial' ? `<rect x="80" y="60" width="160" height="100" fill="var(--p)"/><rect x="92" y="74" width="136" height="50" fill="#bfe0ff"/><rect x="146" y="130" width="28" height="30" fill="#fff"/>`
+    : `<path d="M90 100 L160 50 L230 100Z" fill="var(--a)"/><rect x="104" y="98" width="112" height="62" fill="var(--p)"/><rect x="150" y="122" width="22" height="38" fill="#fff"/><rect x="118" y="112" width="20" height="18" fill="#fff" opacity=".85"/><rect x="184" y="112" width="20" height="18" fill="#fff" opacity=".85"/>`;
+  return `<svg viewBox="0 0 320 180" aria-hidden="true" style="width:100%;height:auto;display:block;border-radius:calc(var(--r) * .7)"><rect width="320" height="180" fill="${sky}"/><circle cx="270" cy="40" r="18" fill="#fff" opacity=".8"/>${body}<rect x="0" y="160" width="320" height="20" fill="#9bc48f"/></svg>`;
+};
+R.listings = s => `${head(s)}<div class="form" style="margin-bottom:18px;box-shadow:none"><div class="row"><label class="f">Finalidade<select id="lf_fin"><option>Todos</option><option>Comprar</option><option>Alugar</option></select></label><label class="f">Tipo<select id="lf_tipo"><option>Todos</option>${[...new Set(s.items.map(i => i.t))].map(t => `<option>${esc(t)}</option>`).join('')}</select></label></div><div class="row"><label class="f">Quartos<select id="lf_q"><option value="0">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></label><label class="f">Bairro<select id="lf_b"><option>Todos</option>${[...new Set(s.items.map(i => i.b))].sort().map(b => `<option>${esc(b)}</option>`).join('')}</select></label></div></div><p id="lf_n" style="color:var(--mute);margin:0 0 12px"></p><div class="grid" style="--cols:3" id="lf_grid"></div>`;
+const renderListings = s => {
+  const v = id => $(id).value;
+  const it = s.items.filter(i => (v('lf_fin') === 'Todos' || i.f === v('lf_fin')) && (v('lf_tipo') === 'Todos' || i.t === v('lf_tipo')) && (i.q || 0) >= +v('lf_q') && (v('lf_b') === 'Todos' || i.b === v('lf_b')));
+  $('lf_n').textContent = `${it.length} ${it.length === 1 ? 'imóvel encontrado' : 'imóveis encontrados'}`;
+  $('lf_grid').innerHTML = it.length ? it.map((i, k) => `<div class="card">${thumb(i.t, s.items.indexOf(i))}<span class="tag">${i.f === 'Alugar' ? 'Aluguel' : 'Venda'} · ${esc(i.t)}</span><h3>${esc(i.n)}</h3><p>${esc(i.b)} · ${[i.q ? i.q + (i.q === 1 ? ' quarto' : ' quartos') : '', i.v ? i.v + (i.v === 1 ? ' vaga' : ' vagas') : '', i.m ? i.m + ' m²' : ''].filter(Boolean).join(' · ')}</p><div class="foot"><span class="pr">${brl(i.p)}${i.f === 'Alugar' ? '<small style="font:500 14px var(--fb);color:var(--mute)"> /mês</small>' : ''}</span><a class="btn" href="${wa(`Olá! Tenho interesse no imóvel cód. ${i.c}: ${i.n}, ${i.b} (${brl(i.p)}${i.f === 'Alugar' ? '/mês' : ''}). Pode me passar mais informações?`)}">Tenho interesse</a></div><small style="color:var(--mute)">Cód. ${esc(i.c)}</small></div>`).join('') : `<div class="card"><h3>Nenhum imóvel com esses filtros</h3><p>Mude os filtros ou fale com um corretor: cadastramos o que você procura e avisamos quando aparecer.</p></div>`;
+};
+const initListings = s => { ['lf_fin','lf_tipo','lf_q','lf_b'].forEach(id => $(id).addEventListener('change', () => renderListings(s))); renderListings(s); };
+
+/* mount */
+$('app').innerHTML = C.sections.map(s => `<section class="band ${s.alt ? 'alt' : ''} ${s.dark ? 'dark' : ''}" id="${s.id}"${s.pt0 ? ' style="padding-top:0"' : ''}><div class="wrap">${R[s.type](s)}</div></section>`).join('');
+fillServices();
+const refreshVariant = () => { fillServices(); C.sections.filter(s => s.type === 'form').forEach(s => { document.querySelectorAll(`#${s.id}_form [data-vchips]`).forEach(x => x.innerHTML = variantChips()); s._sync && s._sync(); }); };
+document.addEventListener('click', e => { const v = e.target.closest('[data-vchips] [data-v]'); if (v && !e.target.closest('form')) { V = +v.dataset.v; refreshVariant(); } });
+C.sections.forEach(s => { if (s.type === 'form') initForm(s); if (s.type === 'cart') initCart(s); if (s.type === 'listings') initListings(s); });
+}
+</script>
+</body>
+</html>
